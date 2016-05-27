@@ -33,7 +33,7 @@ Once you have figured out what type of quest it will be. You will now begin the 
 
 First we need to add a few lines to our script for Validation perposes. 
 
-
+```lua
 local step = 0 -- Sets the step location to default which is 0
 
 local questName = "TestQuest" -- Sets our Name of our Test Quest
@@ -45,53 +45,34 @@ local EventType = luajava.bindClass("io.github.bfox1.SwordArtOnline.api.quest.Ev
 local type = EventType.ITEMPICKUP -- our initialization of this quests default and first Step Type.
 
 function getStepLocation()
-
-return step
-
+ return step
 end
 
 function getQuestName()
-
-return questName
-
+ return questName
 end
 
 function getQuestID()
-
-return questID
-
+ return questID
 end
 
 function getEventType()
-
-return type
-
+ return type
 end
 
 function validate(manager)
-
-if step ~= 0 then
-
-return false
-
+  if step ~= 0 then
+   return false
+  end
+  if manager:containsQuest(questID) then
+   return false
+  end
+  if questName == "" then
+   return false
+  end
+  return true
 end
-
-if manager:containsQuest(questID) then
-
-return false
-
-end
-
-if questName == "" then
-
- return false
-
- end
-
- return true
-
- end
-
+```
 
 
 There, thats alot of code for now. This is how you setup your first basic Quest Script! Save this file as the name of your QuestName. Since mine is TestQuest, we will save the file as TestQuest.lua
