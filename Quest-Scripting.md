@@ -57,26 +57,39 @@ return questName
 end
 
 function getQuestID()
+
 return questID
+
 end
 
 function getEventType()
+
 return type
+
 end
 
 function validate(manager)
+
 if step ~= 0 then
+
 return false
+
 end
 
 if manager:containsQuest(questID) then
+
 return false
+
 end
 
 if questName == "" then
+
  return false
+
  end
+
  return true
+
  end
 
 
