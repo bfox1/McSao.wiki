@@ -64,10 +64,10 @@ return false
 end
 
 if questName == "" then
-return false
-end
-return true
-end
+ return false
+ end
+ return true
+ end
 
 
 
