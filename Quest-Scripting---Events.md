@@ -21,9 +21,41 @@ These events are quite simple to use. With little Scripting knowledge, anyone ca
 to get started we will first add a new line of code:
 
 
-*** lua
- function onItemPickupEvents(event, cR)
- --Code code code
- return true
+``` lua
+ function onItemPickupEvent(event, cR)
+   --Code code code
+   return true
  end
-***
+```
+
+This is our first function of information. For our test quest, this is officially our first step. so we will add this line of code in here like so:
+
+``` lua
+function onItemPickupEvent(event, cR)
+  if stepLocation == 0 then
+   --code code code
+   stepLocation = 1
+  return true
+  end
+  return false
+end
+```
+
+this is to ensure the event being fired is the current step that should be fired. This should ALWAYS return true, however, if it returns false, we will know about it in our QuestGlobals.Class. 
+
+Now lets explain what the parameters "event" and "cR" do.
+
+###What is event and cR?
+
+Event is the event corresponding with the name of your function. so lets say your function name is "onPlayerInteractEvent"
+this means the Event that would be passed through would be a special Wrapper class of the PlayerInteractEvent.class.
+
+I will explain in a later tutorial on why we had to wrap all these Events.
+
+Now time to figure out what is "cR" is, 
+
+"cR" or SaoInstanceResource.class is a special class that contains MANY instances of alot of Minecrafts internals. Such as Server data, Sao Mod data, etc. Since Lua has a hard time with certain objects being passed in and creating new instances of them, this was our best approach to grant Quests access to many internals. This gives each quest a near unlimited amount of possiblities with their quests, without the need to work with Java directly. Cool Right?
+
+So now that you know how to add Events(steps), in our next tutorial we will go over how to handle both events and cR. and what each Event contains. but before that, your quest script should look like this.
+
+```lua
