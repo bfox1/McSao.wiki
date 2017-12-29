@@ -1,6 +1,6 @@
 # Quest Scripting - Events
 
-###How to listen to Events
+##How to listen to Events
 
 Ok, So now that you have the basics of your Quest Script down, now its time to add functionality to your Quest. 
 So the way the Quests operate is based on Events fired from the Sao Mod. All the information you will need is located inside our Events. Here are a list of different events.(Note: most of these events are self explanatory on what they do.)
