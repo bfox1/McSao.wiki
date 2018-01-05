@@ -22,9 +22,9 @@ This is all the provided Methods for this Event. and they can all be called by s
 ```lua
 
 function onItemPickupEvent(event, cR)
-  if stepLocation == 0 then
+  if step == 0 then
     if event:getItemID() == cR:getItemByName("Elucidator"):getItemID() then
-      stepLocation = 1
+      step = 1
       cR:sendPlayerMessage("This step has been completed")
       return true
     end
